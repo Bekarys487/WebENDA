@@ -16,7 +16,6 @@
 Нужен Node.js 18 или новее. `npm install` не требуется.
 
 ```
-cd studyapp-web
 node server.js
 ```
 
