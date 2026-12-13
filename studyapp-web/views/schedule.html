@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Расписание | StudyApp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Основная навигация">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/deadlines">Deadlines</a>
+    <a href="/schedule" aria-current="page">Schedule</a>
+    <a href="/timetable">Timetable</a>
+    <a href="/materials">Materials</a>
+    <a href="/final">Final</a>
+  </nav>
+</header>
+<main>
+  <h1>Защиты и экзамены</h1>
+  <p>Время указывается по Астане (UTC+5).</p>
+  {{error}}
+  {{events}}
+
+  <h2>Добавить событие</h2>
+  <form class="card form" method="post" action="/schedule">
+    <label>Событие
+      <select name="type" required>
+        <option>Экзамен</option>
+        <option>Защита</option>
+      </select>
+    </label>
+    <label>Предмет
+      <select name="subject" required>
+        <option value="">Выберите предмет</option>
+        {{subjectOptions}}
+      </select>
+    </label>
+    <div class="wide">
+      <label>Аудитория
+        <input name="room" maxlength="200" placeholder="Выберите кнопкой ниже или впишите свою" required>
+      </label>
+      <div class="rooms" role="group" aria-label="Аудитории предмета"></div>
+    </div>
+    <label>Дата
+      <input type="date" name="date" required>
+    </label>
+    <label>Время
+      <input name="time" placeholder="16:30" maxlength="5" autocomplete="off" pattern="([01]?[0-9]|2[0-3]):?[0-5][0-9]" title="Время от 00:00 до 23:59, например 16:30" required>
+    </label>
+    <button class="wide" type="submit">Добавить событие</button>
+  </form>
+</main>
+<footer>StudyApp, Assignment 1, Node.js</footer>
+<script src="/rooms.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Расписание занятий | StudyApp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Основная навигация">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/deadlines">Deadlines</a>
+    <a href="/schedule">Schedule</a>
+    <a href="/timetable" aria-current="page">Timetable</a>
+    <a href="/materials">Materials</a>
+    <a href="/final">Final</a>
+  </nav>
+</header>
+<main>
+  <h1>Расписание занятий</h1>
+
+  <section class="now" aria-labelledby="now-title">
+    <h2 id="now-title">Сейчас</h2>
+    {{now}}
+  </section>
+
+  {{error}}
+
+  <nav class="days" aria-label="День недели">{{tabs}}</nav>
+
+  <div class="day-head">
+    <h2>{{dayName}}</h2>
+    <p>{{summary}}</p>
+  </div>
+  {{lessons}}
+
+  <section id="tasks">
+    <h2>Дедлайны, защиты и экзамены</h2>
+    {{tasks}}
+  </section>
+
+  <h2>Добавить пару</h2>
+  <form class="card form" method="post" action="/timetable">
+    <label>День
+      <select name="day" required>{{dayOptions}}</select>
+    </label>
+    <label>Начало
+      <input name="start" value="{{start}}" placeholder="16:30" maxlength="5" autocomplete="off" pattern="([01]?[0-9]|2[0-3]):?[0-5][0-9]" title="Время от 00:00 до 23:59, например 16:30" required>
+    </label>
+    <label>Конец
+      <input name="end" value="{{end}}" placeholder="16:30" maxlength="5" autocomplete="off" pattern="([01]?[0-9]|2[0-3]):?[0-5][0-9]" title="Время от 00:00 до 23:59, например 16:30" required>
+    </label>
+    <label>Код группы
+      <input name="code" value="{{code}}" maxlength="200" required>
+    </label>
+    <label>Предмет
+      <input name="subject" value="{{subject}}" maxlength="200" list="subjects" required>
+      <datalist id="subjects">{{subjectOptions}}</datalist>
+    </label>
+    <div class="wide">
+      <label>Аудитория
+        <input name="room" value="{{room}}" maxlength="200" placeholder="Выберите кнопкой ниже или впишите свою" required>
+      </label>
+      <div class="rooms" role="group" aria-label="Аудитории предмета"></div>
+    </div>
+    <label>Тип занятия
+      <select name="type" required>{{typeOptions}}</select>
+    </label>
+    <label>Преподаватель
+      <input name="teacher" value="{{teacher}}" maxlength="200" required>
+    </label>
+    <button class="wide" type="submit">Добавить пару</button>
+  </form>
+</main>
+<footer>StudyApp, Assignment 1, Node.js</footer>
+<script src="/rooms.js"></script>
+</body>
+</html>
