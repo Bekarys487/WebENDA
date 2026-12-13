@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deadlines | StudyApp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Main navigation">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/deadlines" aria-current="page">Deadlines</a>
+    <a href="/schedule">Schedule</a>
+    <a href="/timetable">Timetable</a>
+    <a href="/materials">Materials</a>
+    <a href="/final">Final</a>
+  </nav>
+</header>
+<main>
+  <h1>Deadlines</h1>
+  <p>Time is specified for Astana (UTC+5).</p>
+  {{error}}
+  {{overdue}}
+  <h2>Upcoming</h2>
+  {{active}}
+
+  <h2>Add Deadline</h2>
+  <form class="card form" method="post" action="/deadlines">
+    <label>Subject
+      <select name="subject" required>
+        <option value="">Choose a subject</option>
+        {{subjectOptions}}
+      </select>
+    </label>
+    <label>Task
+      <input name="task" maxlength="200" required>
+    </label>
+    <label>Date
+      <input type="date" name="date" required>
+    </label>
+    <label>Time
+      <input name="time" placeholder="16:30" maxlength="5" autocomplete="off" pattern="([01]?[0-9]|2[0-3]):?[0-5][0-9]" title="Time from 00:00 to 23:59, e.g., 16:30" required>
+    </label>
+    <button class="wide" type="submit">Add Deadline</button>
+  </form>
+</main>
+<footer>StudyApp, Assignment 1, Node.js</footer>
+</body>
+</html>

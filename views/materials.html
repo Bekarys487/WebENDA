@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materials | StudyApp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Main navigation">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/deadlines">Deadlines</a>
+    <a href="/schedule">Schedule</a>
+    <a href="/timetable">Timetable</a>
+    <a href="/materials" aria-current="page">Materials</a>
+    <a href="/final">Final</a>
+  </nav>
+</header>
+<main>
+  <h1>Materials</h1>
+  <p>Save lecture notes to review before exams.</p>
+  {{error}}
+  {{materials}}
+
+  <h2>Add Lecture</h2>
+  <form class="card form" method="post" action="/materials">
+    <label>Subject
+      <select name="subject" required>
+        <option value="">Choose a subject</option>
+        {{subjectOptions}}
+      </select>
+    </label>
+    <label>Lecture Topic
+      <input name="title" maxlength="200" required>
+    </label>
+    <label class="wide">Lecture Text
+      <textarea name="text" rows="10" maxlength="200000" required></textarea>
+    </label>
+    <button class="wide" type="submit">Save Lecture</button>
+  </form>
+</main>
+<footer>StudyApp, Assignment 1, Node.js</footer>
+</body>
+</html>
