@@ -1,8 +1,7 @@
-// StudyApp: сервер на чистом Node.js, без npm-пакетов.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const defaultTimetable = require('./defaultTimetable'); // свой файл, не npm-пакет
+const defaultTimetable = require('./defaultTimetable'); 
 
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
@@ -11,26 +10,26 @@ const VIEWS_DIR = path.join(__dirname, 'views');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DATA_DIR = path.join(__dirname, 'data');
 
-const TIME_ZONE = '+05:00'; // Астана: введённые даты считаем местным временем
+const TIME_ZONE = '+05:00'; 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
-const MIN_WINDOW = 15; // перерыв до 15 минут включительно считаем обычной переменой, а не окном
-const TIME_FORMAT = /^([01]?\d|2[0-3]):?([0-5]\d)$/; // 24 часа: 16:30, 1630 или 9:00
+const MIN_WINDOW = 15; 
+const TIME_FORMAT = /^([01]?\d|2[0-3]):?([0-5]\d)$/; 
 const MAX_BODY_BYTES = 5 * 1024 * 1024;
 const MAX_LECTURE_CHARS = 200000;
 
 const DAYS = [
-  { key: 'mon', short: 'Пн', name: 'Понедельник' },
-  { key: 'tue', short: 'Вт', name: 'Вторник' },
-  { key: 'wed', short: 'Ср', name: 'Среда' },
-  { key: 'thu', short: 'Чт', name: 'Четверг' },
-  { key: 'fri', short: 'Пт', name: 'Пятница' },
-  { key: 'sat', short: 'Сб', name: 'Суббота' },
-  { key: 'sun', short: 'Вс', name: 'Воскресенье' },
+  { key: 'mon', short: 'Mon', name: 'Monday' },
+  { key: 'tue', short: 'Tue', name: 'Tuesday' },
+  { key: 'wed', short: 'Wed', name: 'Wednesday' },
+  { key: 'thu', short: 'Thu', name: 'Thursday' },
+  { key: 'fri', short: 'Fri', name: 'Friday' },
+  { key: 'sat', short: 'Sat', name: 'Saturday' },
+  { key: 'sun', short: 'Sun', name: 'Sunday' },
 ];
-const LESSON_TYPES = ['Лекции', 'Практические занятия'];
+const LESSON_TYPES = ['Lectures', 'Practical Classes'];
 
-// Содержимое файлов, которых ещё нет. Для остальных это пустой массив.
+
 const DEFAULT_DATA = { timetable: defaultTimetable };
 
 const CONTENT_TYPES = {
@@ -40,7 +39,7 @@ const CONTENT_TYPES = {
   '.json': 'application/json; charset=utf-8',
 };
 
-// Ошибка, текст которой можно показать пользователю.
+
 class UserError extends Error {
   constructor(message, status = 400) {
     super(message);
@@ -48,7 +47,7 @@ class UserError extends Error {
   }
 }
 
-// ---------- Файлы ----------
+
 
 function readFile(filePath) {
   return new Promise((resolve, reject) => {
@@ -62,8 +61,7 @@ function writeFile(filePath, content) {
   });
 }
 
-// Сначала пишем во временный файл и проверяем, что JSON читается обратно.
-// Только после этого заменяем настоящий файл, поэтому испортить его нельзя.
+
 async function saveData(name, items) {
   const filePath = path.join(DATA_DIR, `${name}.json`);
   const tempPath = `${filePath}.${Math.random().toString(36).slice(2)}.tmp`;
@@ -72,7 +70,7 @@ async function saveData(name, items) {
     await writeFile(tempPath, text);
     const saved = await readFile(tempPath);
     if (saved !== text || !Array.isArray(JSON.parse(saved))) {
-      throw new Error(`${name}.json: записанные данные не прошли проверку`);
+      throw new Error(`${name}.json: the recorded data failed verification`);
     }
     fs.renameSync(tempPath, filePath);
   } catch (err) {
@@ -81,7 +79,6 @@ async function saveData(name, items) {
   }
 }
 
-// Читает массив из data/<name>.json. Если файла нет, создаёт его.
 async function readData(name) {
   const filePath = path.join(DATA_DIR, `${name}.json`);
   let text;
@@ -95,18 +92,18 @@ async function readData(name) {
     return [...items];
   }
   const data = JSON.parse(text.replace(/^﻿/, ''));
-  if (!Array.isArray(data)) throw new Error(`${name}.json должен содержать массив`);
+  if (!Array.isArray(data)) throw new Error(`${name}.json must contain an array`);
   return data;
 }
 
-// Изменения выполняются по очереди, чтобы два запроса не затёрли данные друг друга.
+
 let writeQueue = Promise.resolve();
 
 function updateData(name, change) {
   const result = writeQueue.then(async () => {
     await saveData(name, change(await readData(name)));
   });
-  writeQueue = result.catch(() => {}); // ошибка одного запроса не блокирует следующие
+  writeQueue = result.catch(() => {}); 
   return result;
 }
 
@@ -118,8 +115,6 @@ function addItem(name, item) {
 function removeItem(name, id) {
   return updateData(name, (items) => items.filter((item) => item.id !== id));
 }
-
-// ---------- Ответы ----------
 
 function send(res, status, contentType, body) {
   res.writeHead(status, { 'Content-Type': contentType });
@@ -140,14 +135,12 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-// Отдаёт views/<view>.html, подставляя значения вместо {{name}}.
 async function sendPage(res, view, values = {}, status = 200) {
   const template = await readFile(path.join(VIEWS_DIR, `${view}.html`));
   const html = template.replace(/\{\{(\w+)\}\}/g, (match, key) => values[key] ?? '');
   send(res, status, CONTENT_TYPES['.html'], html);
 }
 
-// ---------- Тело POST-запроса ----------
 
 function readForm(req) {
   return new Promise((resolve, reject) => {
@@ -156,10 +149,10 @@ function readForm(req) {
     req.on('data', (chunk) => {
       size += chunk.length;
       if (size <= MAX_BODY_BYTES) chunks.push(chunk);
-      else chunks.length = 0; // остаток дочитываем, но не храним
+      else chunks.length = 0; 
     });
     req.on('end', () => {
-      if (size > MAX_BODY_BYTES) return reject(new UserError('Слишком большой текст.', 413));
+      if (size > MAX_BODY_BYTES) return reject(new UserError('The text is too long.', 413));
       resolve(new URLSearchParams(Buffer.concat(chunks).toString('utf8')));
     });
     req.on('error', reject);
@@ -168,33 +161,32 @@ function readForm(req) {
 
 function requiredField(form, name, label, maxLength = 200) {
   const value = (form.get(name) || '').trim();
-  if (!value) throw new UserError(`Заполните поле «${label}».`);
+  if (!value) throw new UserError(`Fill in the field «${label}».`);
   if (value.length > maxLength) {
-    throw new UserError(`Поле «${label}» длиннее ${maxLength} символов.`);
+    throw new UserError(`The field «${label}» is longer than ${maxLength} characters.`);
   }
   return value;
 }
 
-// Возвращает время в виде ЧЧ:ММ.
+
 function timeField(form, name, label) {
   const match = requiredField(form, name, label).match(TIME_FORMAT);
-  if (!match) throw new UserError(`Поле «${label}»: укажите время от 00:00 до 23:59, например 16:30.`);
+  if (!match) throw new UserError(`The field «${label}»: specify a time from 00:00 to 23:59, for example 16:30.`);
   return `${match[1].padStart(2, '0')}:${match[2]}`;
 }
 
 function dateFields(form) {
-  const date = requiredField(form, 'date', 'Дата');
-  const time = timeField(form, 'time', 'Время');
+  const date = requiredField(form, 'date', 'Date');
+  const time = timeField(form, 'time', 'Time');
   const day = new Date(`${date}T00:00:00Z`);
-  // Обратная проверка отсеивает несуществующие даты вроде 2026-02-31.
+
   const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(date)
     && !Number.isNaN(day.getTime())
     && day.toISOString().slice(0, 10) === date;
-  if (!dateOk) throw new UserError('Неверная дата.');
+  if (!dateOk) throw new UserError('The date is invalid.');
   return { date, time };
 }
 
-// ---------- Даты ----------
 
 function msLeft(item) {
   return new Date(`${item.date}T${item.time}:00${TIME_ZONE}`).getTime() - Date.now();
@@ -204,8 +196,8 @@ function formatDuration(ms) {
   const total = Math.abs(ms);
   const days = Math.floor(total / DAY);
   const hours = Math.floor((total % DAY) / HOUR);
-  if (days === 0 && hours === 0) return 'меньше часа';
-  return days === 0 ? `${hours} ч.` : `${days} дн. ${hours} ч.`;
+  if (days === 0 && hours === 0) return 'less than an hour';
+  return days === 0 ? `${hours} hr` : `${days} days ${hours} hr`;
 }
 
 function formatDate(item) {
@@ -217,13 +209,12 @@ const byDate = (a, b) => msLeft(a) - msLeft(b);
 
 function priority(item) {
   const left = msLeft(item);
-  if (left < 0) return { css: 'overdue', label: 'Просрочено' };
-  if (left <= 2 * DAY) return { css: 'urgent', label: 'Срочно' };
-  if (left <= 7 * DAY) return { css: 'soon', label: 'Скоро' };
-  return { css: 'later', label: 'Есть время' };
+  if (left < 0) return { css: 'overdue', label: 'Overdue' };
+  if (left <= 2 * DAY) return { css: 'urgent', label: 'Urgent' };
+  if (left <= 7 * DAY) return { css: 'soon', label: 'Soon' };
+  return { css: 'later', label: 'There is time' };
 }
 
-// ---------- HTML-фрагменты ----------
 
 function table(headers, rows) {
   const head = headers.map((h) => `<th scope="col">${h}</th>`).join('');
@@ -236,18 +227,18 @@ const errorBox = (text) => (text ? `<p class="notice error" role="alert">${escap
 function deleteButton(section, item, title) {
   return `<form method="post" action="/${section}/delete">
     <input type="hidden" name="id" value="${escapeHtml(item.id)}">
-    <button class="delete" type="submit" aria-label="Удалить: ${escapeHtml(title)}">Удалить</button>
+    <button class="delete" type="submit" aria-label="Delete: ${escapeHtml(title)}">Delete</button>
   </form>`;
 }
 
 async function teamList() {
   const team = await readData('team');
-  if (!team.length) return empty('Состав команды пока не указан.');
-  const items = team.map((m) => `<li>${escapeHtml(m.name)}, группа ${escapeHtml(m.group)}</li>`);
+  if (!team.length) return empty('Team composition is not specified.');
+  const items = team.map((m) => `<li>${escapeHtml(m.name)}, group ${escapeHtml(m.group)}</li>`);
   return `<ul>${items.join('')}</ul>`;
 }
 
-// ---------- Страницы ----------
+
 
 async function homePage(res) {
   await sendPage(res, 'index', { team: await teamList() });
@@ -265,15 +256,14 @@ async function contactPage(res) {
     const github = String(m.github || '');
     return `<section class="card">
       <h2>${escapeHtml(m.name)}</h2>
-      <p>Группа: ${escapeHtml(m.group)}</p>
-      ${email ? `<p>Почта: ${link(`mailto:${email}`, email)}</p>` : ''}
+      <p>Group: ${escapeHtml(m.group)}</p>
+      ${email ? `<p>Email: ${link(`mailto:${email}`, email)}</p>` : ''}
       <p>GitHub: ${/^https?:\/\//.test(github) ? link(github, github) : escapeHtml(github)}</p>
     </section>`;
   });
-  await sendPage(res, 'contact', { contacts: cards.join('') || empty('Контакты пока не указаны.') });
+  await sendPage(res, 'contact', { contacts: cards.join('') || empty('Contacts are not specified yet.') });
 }
 
-// Предметы для выбора берём из расписания занятий, без повторов и по алфавиту.
 async function timetableSubjects() {
   const timetable = await readData('timetable');
   return [...new Set(timetable.map((lesson) => lesson.subject))].sort((a, b) => a.localeCompare(b, 'ru'));
@@ -284,13 +274,13 @@ async function subjectOptions() {
   return subjects.map((s) => `<option>${escapeHtml(s)}</option>`).join('');
 }
 
-// Общий план: все дедлайны (и просроченные) и только предстоящие защиты и экзамены.
+
 function buildPlan(deadlines, schedule) {
   return [
-    ...deadlines.map((d) => ({ ...d, kind: 'Дедлайн', title: d.task })),
+    ...deadlines.map((d) => ({ ...d, kind: 'Deadline', title: d.task })),
     ...schedule
       .filter((e) => msLeft(e) >= 0)
-      .map((e) => ({ ...e, kind: e.type, title: e.room ? `Аудитория ${e.room}` : '' })),
+      .map((e) => ({ ...e, kind: e.type, title: e.room ? `Auditorium ${e.room}` : '' })),
   ].sort(byDate);
 }
 
@@ -306,19 +296,19 @@ function planTable(plan) {
       <td>${msLeft(item) < 0 ? '—' : formatDuration(msLeft(item))}</td>
     </tr>`;
   });
-  return table(['Приоритет', 'Предмет', 'Тип', 'Что', 'Когда', 'Осталось'], rows);
+  return table(['Priority', 'Subject', 'Type', 'What', 'When', 'Remaining'], rows);
 }
 
 async function deadlinesPage(res, error, status) {
   const items = (await readData('deadlines')).sort(byDate);
-  const headers = ['Предмет', 'Задание', 'Срок', 'Осталось', ''];
+  const headers = ['Subject', 'Task', 'Deadline', 'Remaining', ''];
   const row = (item) => {
     const left = msLeft(item);
     return `<tr class="${priority(item).css}">
       <td>${escapeHtml(item.subject)}</td>
       <td>${escapeHtml(item.task)}</td>
       <td>${escapeHtml(formatDate(item))}</td>
-      <td>${left < 0 ? 'Просрочено на: ' : ''}${formatDuration(left)}</td>
+      <td>${left < 0 ? 'Overdue by: ' : ''}${formatDuration(left)}</td>
       <td>${deleteButton('deadlines', item, item.task)}</td>
     </tr>`;
   };
@@ -328,9 +318,9 @@ async function deadlinesPage(res, error, status) {
     error: errorBox(error),
     subjectOptions: await subjectOptions(),
     overdue: overdue.length
-      ? `<section><h2 class="overdue-title">Просроченные</h2>${table(headers, overdue.map(row))}</section>`
+      ? `<section><h2 class="overdue-title">Overdue</h2>${table(headers, overdue.map(row))}</section>`
       : '',
-    active: active.length ? table(headers, active.map(row)) : empty('Предстоящих дедлайнов нет.'),
+    active: active.length ? table(headers, active.map(row)) : empty('No upcoming deadlines.'),
   }, status);
 }
 
@@ -343,7 +333,7 @@ async function schedulePage(res, error, status) {
       <td>${escapeHtml(item.type)}</td>
       <td>${escapeHtml(item.subject)}</td>
       <td>${escapeHtml(item.room)}</td>
-      <td>${left < 0 ? 'Прошло' : formatDuration(left)}</td>
+      <td>${left < 0 ? 'Passed' : formatDuration(left)}</td>
       <td>${deleteButton('schedule', item, `${item.type}, ${item.subject}`)}</td>
     </tr>`;
   });
@@ -351,12 +341,11 @@ async function schedulePage(res, error, status) {
     subjectOptions: await subjectOptions(),
     error: errorBox(error),
     events: rows.length
-      ? table(['Дата', 'Событие', 'Предмет', 'Аудитория', 'Осталось', ''], rows)
-      : empty('Событий пока нет.'),
+      ? table(['Date', 'Event', 'Subject', 'Auditorium', 'Remaining', ''], rows)
+      : empty('No events scheduled.'),
   }, status);
 }
 
-// ---------- Расписание занятий ----------
 
 const toMinutes = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
 
@@ -369,12 +358,11 @@ function formatMinutes(total) {
 function pairsCount(n) {
   const last = n % 10;
   const teen = n % 100 >= 11 && n % 100 <= 14;
-  if (last === 1 && !teen) return `${n} пара`;
-  if (last >= 2 && last <= 4 && !teen) return `${n} пары`;
-  return `${n} пар`;
+  if (last === 1 && !teen) return `${n} Class`;
+  if (last >= 2 && last <= 4 && !teen) return `${n} Classes`;
+  return `${n} Classes`;
 }
 
-// Текущий день недели и минуты от полуночи в Алматы, независимо от часового пояса сервера.
 function almatyNow() {
   const now = new Date(Date.now() + 5 * HOUR);
   return {
@@ -387,7 +375,7 @@ const lessonsOf = (timetable, day) => timetable
   .filter((lesson) => lesson.day === day)
   .sort((a, b) => a.start.localeCompare(b.start));
 
-// Окно перед каждой парой в минутах. 0, если пары идут подряд.
+
 function windowsBefore(lessons) {
   let busyUntil = null;
   return lessons.map((lesson) => {
@@ -402,15 +390,15 @@ function nowBlock(timetable, now) {
   const current = today.filter((l) => toMinutes(l.start) <= now.minutes && now.minutes < toMinutes(l.end));
   const next = today.find((l) => toMinutes(l.start) > now.minutes);
   const describe = (l) => `<p>${escapeHtml(l.start)}–${escapeHtml(l.end)} · ${escapeHtml(l.subject)} · ${escapeHtml(l.room)}</p>`;
-  if (current.length) return `<p class="now-main">Идёт пара</p>${current.map(describe).join('')}`;
+  if (current.length) return `<p class="now-main">Currently in session</p>${current.map(describe).join('')}`;
   if (next) {
-    return `<p class="now-main">Следующая пара через ${formatMinutes(toMinutes(next.start) - now.minutes)}</p>${describe(next)}`;
+    return `<p class="now-main">Next class in ${formatMinutes(toMinutes(next.start) - now.minutes)}</p>${describe(next)}`;
   }
-  return '<p class="now-main">Сегодня пар больше нет</p>';
+  return '<p class="now-main">No classes scheduled for today</p>';
 }
 
 function lessonCard(lesson) {
-  const kind = lesson.type === 'Лекции' ? 'lecture' : 'practice';
+  const kind = lesson.type === 'Lecture' ? 'lecture' : 'practice';
   return `<li class="lesson ${kind}">
     <div class="lesson-time"><strong>${escapeHtml(lesson.start)}</strong><span>${escapeHtml(lesson.end)}</span></div>
     <div class="lesson-info">
@@ -423,26 +411,25 @@ function lessonCard(lesson) {
     <form method="post" action="/timetable/delete">
       <input type="hidden" name="id" value="${escapeHtml(lesson.id)}">
       <input type="hidden" name="day" value="${escapeHtml(lesson.day)}">
-      <button class="delete" type="submit" aria-label="Удалить: ${escapeHtml(lesson.start)}, ${escapeHtml(lesson.subject)}">Удалить</button>
+      <button class="delete" type="submit" aria-label="Delete: ${escapeHtml(lesson.start)}, ${escapeHtml(lesson.subject)}">Delete</button>
     </form>
   </li>`;
 }
 
-// Дедлайны, защиты и экзамены под расписанием. Можно выбрать один предмет.
+
 async function tasksBlock(day, requestedSubject) {
   const subjects = await timetableSubjects();
   const chosen = subjects.includes(requestedSubject) ? requestedSubject : '';
   const links = ['', ...subjects].map((subject) => {
     const query = new URLSearchParams(subject ? { day, subject } : { day });
-    return `<a href="/timetable?${escapeHtml(query)}#tasks"${subject === chosen ? ' aria-current="true"' : ''}>${escapeHtml(subject || 'Все предметы')}</a>`;
+    return `<a href="/timetable?${escapeHtml(query)}#tasks"${subject === chosen ? ' aria-current="true"' : ''}>${escapeHtml(subject || 'All subjects')}</a>`;
   });
   const plan = buildPlan(await readData('deadlines'), await readData('schedule'))
     .filter((item) => !chosen || item.subject.toLowerCase() === chosen.toLowerCase());
-  return `<nav class="subjects" aria-label="Предмет">${links.join('')}</nav>
-    ${plan.length ? planTable(plan) : empty('Дедлайнов, защит и экзаменов нет.')}`;
+  return `<nav class="subjects" aria-label="Subject">${links.join('')}</nav>
+    ${plan.length ? planTable(plan) : empty('No upcoming deadlines, defenses, or exams.')}`;
 }
 
-// form передаётся после ошибки ввода, чтобы не потерять уже заполненные поля.
 async function timetablePage(res, error, status, form = new URLSearchParams(), query = form) {
   const timetable = await readData('timetable');
   const now = almatyNow();
@@ -476,16 +463,16 @@ async function timetablePage(res, error, status, form = new URLSearchParams(), q
     subjectOptions: await subjectOptions(),
     tasks: await tasksBlock(selected.key, query.get('subject')),
     tabs: tabs.join(''),
-    dayName: selected.name + (selected.key === now.day ? ', сегодня' : ''),
-    summary: pairsCount(lessons.length) + (totalWindow ? ` · окно ${formatMinutes(totalWindow)}` : ''),
-    lessons: cards.length ? `<ol class="lessons">${cards.join('')}</ol>` : empty('В этот день пар нет.'),
+    dayName: selected.name + (selected.key === now.day ? ', today' : ''),
+    summary: pairsCount(lessons.length) + (totalWindow ? ` · window ${formatMinutes(totalWindow)}` : ''),
+    lessons: cards.length ? `<ol class="lessons">${cards.join('')}</ol>` : empty('No classes scheduled for this day.'),
     dayOptions: options(DAYS.map((d) => [d.key, d.name]), selected.key),
     typeOptions: options(LESSON_TYPES.map((t) => [t, t]), form.get('type')),
   }, status);
 }
 
 async function materialsPage(res, error, status) {
-  const items = (await readData('materials')).reverse(); // новые сверху
+  const items = (await readData('materials')).reverse(); 
   const list = items.map((item) => `<details class="card">
     <summary>${escapeHtml(item.subject)}: ${escapeHtml(item.title)}</summary>
     <div class="text">${escapeHtml(item.text)}</div>
@@ -494,7 +481,7 @@ async function materialsPage(res, error, status) {
   await sendPage(res, 'materials', {
     subjectOptions: await subjectOptions(),
     error: errorBox(error),
-    materials: list.join('') || empty('Материалов пока нет.'),
+    materials: list.join('') || empty('No materials available.'),
   }, status);
 }
 
@@ -505,14 +492,12 @@ async function finalPage(res) {
 
   const plan = buildPlan(deadlines, schedule);
 
-  // «Финал» это ближайший предстоящий экзамен.
-  const exam = plan.find((item) => item.kind === 'Экзамен');
+  const exam = plan.find((item) => item.kind === 'Exam' && msLeft(item) >= 0);
   const countdown = exam
     ? `<p class="countdown"><strong>${formatDuration(msLeft(exam))}</strong>
-       до ближайшего экзамена: ${escapeHtml(exam.subject)}, ${escapeHtml(formatDate(exam))}</p>`
-    : empty('Предстоящих экзаменов нет. Добавьте экзамен в разделе Schedule.');
+       until the next exam: ${escapeHtml(exam.subject)}, ${escapeHtml(formatDate(exam))}</p>`
+    : empty('No upcoming exams. Add an exam in the Schedule section.');
 
-  // Один предмет может быть записан в разном регистре, поэтому ключ в нижнем.
   const subjects = new Map();
   for (const item of [...plan, ...schedule, ...materials]) {
     const key = item.subject.toLowerCase();
@@ -524,9 +509,9 @@ async function finalPage(res) {
     const cell = (item) => (item ? `${escapeHtml(formatDate(item))} (${formatDuration(msLeft(item))})` : '—');
     return `<tr>
       <td>${escapeHtml(name)}</td>
-      <td>${cell(upcoming.find((item) => item.kind === 'Дедлайн'))}</td>
-      <td>${cell(upcoming.find((item) => item.kind === 'Защита'))}</td>
-      <td>${cell(upcoming.find((item) => item.kind === 'Экзамен'))}</td>
+      <td>${cell(upcoming.find((item) => item.kind === 'Deadline'))}</td>
+      <td>${cell(upcoming.find((item) => item.kind === 'Defense'))}</td>
+      <td>${cell(upcoming.find((item) => item.kind === 'Exam'))}</td>
       <td>${materials.filter(same).length}</td>
     </tr>`;
   });
@@ -535,36 +520,34 @@ async function finalPage(res) {
     countdown,
     plan: plan.length
       ? planTable(plan)
-      : empty('План пуст: добавьте дедлайны и события.'),
+      : empty('Plan is empty: add deadlines and events.'),
     subjects: subjectRows.length
-      ? table(['Предмет', 'Дедлайн', 'Защита', 'Экзамен', 'Лекций'], subjectRows)
-      : empty('Предметов пока нет.'),
+      ? table(['Subject', 'Deadline', 'Defense', 'Exam', 'Lectures'], subjectRows)
+      : empty('No subjects available.'),
   });
 }
 
-// ---------- Обработка форм ----------
-
 async function subjectField(form) {
-  const subject = requiredField(form, 'subject', 'Предмет');
-  if (!(await timetableSubjects()).includes(subject)) throw new UserError('Выберите предмет из списка.');
+  const subject = requiredField(form, 'subject', 'Subject');
+  if (!(await timetableSubjects()).includes(subject)) throw new UserError('Choose a subject from the list.');
   return subject;
 }
 
 async function addDeadline(form) {
   await addItem('deadlines', {
     subject: await subjectField(form),
-    task: requiredField(form, 'task', 'Задание'),
+    task: requiredField(form, 'task', 'Assignment'),
     ...dateFields(form),
   });
 }
 
 async function addEvent(form) {
-  const type = requiredField(form, 'type', 'Событие');
-  if (!['Защита', 'Экзамен'].includes(type)) throw new UserError('Неизвестный тип события.');
+  const type = requiredField(form, 'type', 'Event');
+  if (!['Defense', 'Exam'].includes(type)) throw new UserError('Unknown event type.');
   await addItem('schedule', {
     type,
     subject: await subjectField(form),
-    room: requiredField(form, 'room', 'Аудитория'),
+    room: requiredField(form, 'room', 'Auditorium'),
     ...dateFields(form),
   });
 }
@@ -572,35 +555,33 @@ async function addEvent(form) {
 async function addMaterial(form) {
   await addItem('materials', {
     subject: await subjectField(form),
-    title: requiredField(form, 'title', 'Тема лекции'),
-    text: requiredField(form, 'text', 'Текст лекции', MAX_LECTURE_CHARS),
+    title: requiredField(form, 'title', 'Lecture Topic'),
+    text: requiredField(form, 'text', 'Lecture Text', MAX_LECTURE_CHARS),
   });
 }
 
 async function addLesson(form) {
   const lesson = {
-    day: requiredField(form, 'day', 'День'),
-    start: timeField(form, 'start', 'Начало'),
-    end: timeField(form, 'end', 'Конец'),
-    code: requiredField(form, 'code', 'Код группы'),
-    subject: requiredField(form, 'subject', 'Предмет'),
-    room: requiredField(form, 'room', 'Аудитория'),
-    type: requiredField(form, 'type', 'Тип занятия'),
-    teacher: requiredField(form, 'teacher', 'Преподаватель'),
+    day: requiredField(form, 'day', 'Day'),
+    start: timeField(form, 'start', 'Start'),
+    end: timeField(form, 'end', 'End'),
+    code: requiredField(form, 'code', 'Group Code'),
+    subject: requiredField(form, 'subject', 'Subject'),
+    room: requiredField(form, 'room', 'Auditorium'),
+    type: requiredField(form, 'type', 'Lesson Type'),
+    teacher: requiredField(form, 'teacher', 'Instructor'),
   };
-  if (!DAYS.some((d) => d.key === lesson.day)) throw new UserError('Неизвестный день недели.');
-  if (!LESSON_TYPES.includes(lesson.type)) throw new UserError('Неизвестный тип занятия.');
-  if (lesson.end <= lesson.start) throw new UserError('Пара должна заканчиваться позже, чем начинается.');
+  if (!DAYS.some((d) => d.key === lesson.day)) throw new UserError('Unknown day of the week.');
+  if (!LESSON_TYPES.includes(lesson.type)) throw new UserError('Unknown lesson type.');
+  if (lesson.end <= lesson.start) throw new UserError('The lesson must end after it starts.');
   await addItem('timetable', lesson);
 }
 
-// Возвращаемся на тот же день, с которым работал пользователь.
 function timetableLocation(form) {
   const day = DAYS.find((d) => d.key === form.get('day'));
   return day ? `/timetable?day=${day.key}` : '/timetable';
 }
 
-// После записи делаем redirect. location: адрес или функция, которая получает форму. При ошибке ввода показываем страницу с сообщением.
 function formHandler(save, location, showPage) {
   return async (req, res) => {
     let form;
@@ -615,7 +596,6 @@ function formHandler(save, location, showPage) {
   };
 }
 
-// ---------- Маршруты ----------
 
 const sendJson = (name) => async (req, res) => {
   send(res, 200, CONTENT_TYPES['.json'], JSON.stringify(await readData(name), null, 2));
@@ -664,11 +644,11 @@ const server = http.createServer(async (req, res) => {
     else await sendPage(res, '404', {}, 404);
   } catch (err) {
     console.error(err);
-    if (!res.headersSent) send(res, 500, 'text/plain; charset=utf-8', '500: внутренняя ошибка сервера');
+    if (!res.headersSent) send(res, 500, 'text/plain; charset=utf-8', '500: internal server error');
     else res.end();
   }
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`StudyApp запущен: http://${HOST}:${PORT}`);
+  console.log(`StudyApp active: http://${HOST}:${PORT}`);
 });

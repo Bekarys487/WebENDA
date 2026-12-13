@@ -1,22 +1,19 @@
-// Подсказывает аудитории выбранного предмета. Данные берёт из расписания занятий.
-// Свой вариант можно вписать в поле вручную.
 async function setUpRooms() {
   const response = await fetch('/api/timetable');
-  if (!response.ok) return; // поле остаётся обычным текстовым
+  if (!response.ok) return; 
   const timetable = await response.json();
 
   const form = document.querySelector('.rooms').closest('form');
   const list = form.querySelector('.rooms');
   const { subject, room } = form.elements;
-  let picked = ''; // аудитория, выбранная кнопкой
+  let picked = ''; 
 
-  // Аудитория -> типы занятий, которые в ней проходят.
   function roomsOf(subjectName) {
     const rooms = new Map();
     for (const lesson of timetable) {
       if (lesson.subject !== subjectName) continue;
       if (!rooms.has(lesson.room)) rooms.set(lesson.room, new Set());
-      rooms.get(lesson.room).add(lesson.type === 'Лекции' ? 'лекция' : 'практика');
+      rooms.get(lesson.room).add(lesson.type === 'Lectures' ? 'Lecture' : 'Practice');
     }
     return rooms;
   }
@@ -45,7 +42,7 @@ async function setUpRooms() {
   }
 
   subject.addEventListener('input', () => {
-    // Кабинет прошлого предмета убираем, а вписанный вручную не трогаем.
+
     if (picked && room.value === picked) room.value = '';
     picked = '';
     showRooms();

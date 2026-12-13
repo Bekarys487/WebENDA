@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Расписание | StudyApp</title>
+  <title>Timetable | StudyApp</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header>
-  <nav aria-label="Основная навигация">
+  <nav aria-label="Main navigation">
     <a href="/">Home</a>
     <a href="/about">About</a>
     <a href="/contact">Contact</a>
@@ -20,38 +20,38 @@
   </nav>
 </header>
 <main>
-  <h1>Защиты и экзамены</h1>
-  <p>Время указывается по Астане (UTC+5).</p>
+  <h1>Defenses and Exams</h1>
+  <p>Time is indicated for Astana (UTC+5).</p>
   {{error}}
   {{events}}
 
-  <h2>Добавить событие</h2>
+  <h2>Add Event</h2>
   <form class="card form" method="post" action="/schedule">
-    <label>Событие
+    <label>Event
       <select name="type" required>
-        <option>Экзамен</option>
-        <option>Защита</option>
+        <option>Exam</option>
+        <option>Defense</option>
       </select>
     </label>
-    <label>Предмет
+    <label>Subject
       <select name="subject" required>
-        <option value="">Выберите предмет</option>
+        <option value="">Choose a subject</option>
         {{subjectOptions}}
       </select>
     </label>
     <div class="wide">
-      <label>Аудитория
-        <input name="room" maxlength="200" placeholder="Выберите кнопкой ниже или впишите свою" required>
+      <label>Room
+        <input name="room" maxlength="200" placeholder="Choose a room from the list below or enter your own" required>
       </label>
-      <div class="rooms" role="group" aria-label="Аудитории предмета"></div>
+      <div class="rooms" role="group" aria-label="Rooms for the subject"></div>
     </div>
-    <label>Дата
+    <label>Date
       <input type="date" name="date" required>
     </label>
-    <label>Время
-      <input name="time" placeholder="16:30" maxlength="5" autocomplete="off" pattern="([01]?[0-9]|2[0-3]):?[0-5][0-9]" title="Время от 00:00 до 23:59, например 16:30" required>
+    <label>Time
+      <input name="time" placeholder="16:30" maxlength="5" autocomplete="off" pattern="([01]?[0-9]|2[0-3]):?[0-5][0-9]" title="Time from 00:00 to 23:59, e.g., 16:30" required>
     </label>
-    <button class="wide" type="submit">Добавить событие</button>
+    <button class="wide" type="submit">Add Event</button>
   </form>
 </main>
 <footer>StudyApp, Assignment 1, Node.js</footer>

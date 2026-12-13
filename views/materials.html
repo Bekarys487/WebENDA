@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Материалы | StudyApp</title>
+  <title>Materials | StudyApp</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header>
-  <nav aria-label="Основная навигация">
+  <nav aria-label="Main navigation">
     <a href="/">Home</a>
     <a href="/about">About</a>
     <a href="/contact">Contact</a>
@@ -20,26 +20,26 @@
   </nav>
 </header>
 <main>
-  <h1>Материалы лекций</h1>
-  <p>Сохраняйте тексты лекций, чтобы повторять их перед экзаменом.</p>
+  <h1>Materials</h1>
+  <p>Save lecture notes to review before exams.</p>
   {{error}}
   {{materials}}
 
-  <h2>Добавить лекцию</h2>
+  <h2>Add Lecture</h2>
   <form class="card form" method="post" action="/materials">
-    <label>Предмет
+    <label>Subject
       <select name="subject" required>
-        <option value="">Выберите предмет</option>
+        <option value="">Choose a subject</option>
         {{subjectOptions}}
       </select>
     </label>
-    <label>Тема лекции
+    <label>Lecture Topic
       <input name="title" maxlength="200" required>
     </label>
-    <label class="wide">Текст лекции
+    <label class="wide">Lecture Text
       <textarea name="text" rows="10" maxlength="200000" required></textarea>
     </label>
-    <button class="wide" type="submit">Сохранить лекцию</button>
+    <button class="wide" type="submit">Save Lecture</button>
   </form>
 </main>
 <footer>StudyApp, Assignment 1, Node.js</footer>

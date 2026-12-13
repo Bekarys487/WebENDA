@@ -5,10 +5,10 @@
     "start": "08:00",
     "end": "08:50",
     "code": "LCS52-EN-L15",
-    "subject": "Логика в информатике",
-    "room": "301L (Корпус Коркем)",
-    "type": "Лекции",
-    "teacher": "Абуталипова Ш.У."
+    "subject": "Logic in Computer Science",
+    "room": "301L (Korkem Campus)",
+    "type": "Lectures",
+    "teacher": "Abutalipova S.U."
   },
   {
     "id": "default-2",
@@ -16,10 +16,10 @@
     "start": "09:00",
     "end": "09:50",
     "code": "LCS52-EN-L15",
-    "subject": "Логика в информатике",
-    "room": "301L (Корпус Коркем)",
-    "type": "Лекции",
-    "teacher": "Абуталипова Ш.У."
+    "subject": "Logic in Computer Science",
+    "room": "301L (Korkem Campus)",
+    "type": "Lectures",
+    "teacher": "Abutalipova S.U."
   },
   {
     "id": "default-3",
@@ -27,10 +27,10 @@
     "start": "10:00",
     "end": "10:50",
     "code": "LCS52-EN-P34",
-    "subject": "Логика в информатике",
-    "room": "306P (Корпус Коркем)",
-    "type": "Практические занятия",
-    "teacher": "Думан Э."
+    "subject": "Logic in Computer Science",
+    "room": "306P (Korkem Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Duman A."
   },
   {
     "id": "default-4",
@@ -38,10 +38,10 @@
     "start": "11:00",
     "end": "11:50",
     "code": "LCS52-EN-P34",
-    "subject": "Логика в информатике",
-    "room": "306P (Корпус Коркем)",
-    "type": "Практические занятия",
-    "teacher": "Думан Э."
+    "subject": "Logic in Computer Science",
+    "room": "306P (Korkem Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Duman A."
   },
   {
     "id": "default-5",
@@ -49,10 +49,10 @@
     "start": "12:00",
     "end": "12:50",
     "code": "PS52-EN-L97",
-    "subject": "Вероятность и статистика",
-    "room": "101L (Корпус Коркем)",
-    "type": "Лекции",
-    "teacher": "Шаяхметов А.С."
+    "subject": "Probability and Statistics",
+    "room": "101L (Korkem Campus)",
+    "type": "Lectures",
+    "teacher": "Shayakhmetov A.S."
   },
   {
     "id": "default-6",
@@ -60,10 +60,10 @@
     "start": "13:05",
     "end": "13:55",
     "code": "PS52-EN-L97",
-    "subject": "Вероятность и статистика",
-    "room": "101L (Корпус Коркем)",
-    "type": "Лекции",
-    "teacher": "Шаяхметов А.С."
+    "subject": "Probability and Statistics",
+    "room": "101L (Korkem Campus)",
+    "type": "Lectures",
+    "teacher": "Shayakhmetov A.S."
   },
   {
     "id": "default-7",
@@ -71,10 +71,10 @@
     "start": "08:00",
     "end": "08:50",
     "code": "WEBT(BACKE)52-EN-L41",
-    "subject": "WEB технологии 2 (Бакенд)",
-    "room": "205L (Корпус Коркем)",
-    "type": "Лекции",
-    "teacher": "Габдуллин А.Р."
+    "subject": "WEB Technologies 2 (Back End)",
+    "room": "205L (Korkem Campus)",
+    "type": "Lectures",
+    "teacher": "Gabdullin A.R."
   },
   {
     "id": "default-8",
@@ -82,10 +82,10 @@
     "start": "09:00",
     "end": "09:50",
     "code": "WEBT(BACKE)52-EN-L41",
-    "subject": "WEB технологии 2 (Бакенд)",
-    "room": "205L (Корпус Коркем)",
-    "type": "Лекции",
-    "teacher": "Габдуллин А.Р."
+    "subject": "WEB Technologies 2 (Back End)",
+    "room": "205L (Korkem Campus)",
+    "type": "Lectures",
+    "teacher": "Gabdullin A.R."
   },
   {
     "id": "default-9",
@@ -93,10 +93,10 @@
     "start": "09:00",
     "end": "09:50",
     "code": "LCS52-EN-L15",
-    "subject": "Логика в информатике",
-    "room": "301L (Корпус Коркем)",
-    "type": "Лекции",
-    "teacher": "Абуталипова Ш.У."
+    "subject": "Logic in Computer Science",
+    "room": "301L (Korkem Campus)",
+    "type": "Lectures",
+    "teacher": "Abutalipova S.U."
   },
   {
     "id": "default-10",
@@ -104,10 +104,10 @@
     "start": "10:00",
     "end": "10:50",
     "code": "WEBT(BACKE)52-EN-P84",
-    "subject": "WEB технологии 2 (Бакенд)",
-    "room": "209K (Корпус Коркем)",
-    "type": "Практические занятия",
-    "teacher": "Амантаев Д.Б."
+    "subject": "WEB Technologies 2 (Back End)",
+    "room": "209K (Korkem Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Amantayev D.B."
   },
   {
     "id": "default-11",
@@ -115,10 +115,10 @@
     "start": "11:00",
     "end": "11:50",
     "code": "WEBT(BACKE)52-EN-P84",
-    "subject": "WEB технологии 2 (Бакенд)",
-    "room": "209K (Корпус Коркем)",
-    "type": "Практические занятия",
-    "teacher": "Амантаев Д.Б."
+    "subject": "WEB Technologies 2 (Back End)",
+    "room": "209K (Korkem Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Amantayev D.B."
   },
   {
     "id": "default-12",
@@ -126,10 +126,10 @@
     "start": "12:00",
     "end": "12:50",
     "code": "PS52-EN-P182",
-    "subject": "Вероятность и статистика",
-    "room": "302P (Корпус Коркем)",
-    "type": "Практические занятия",
-    "teacher": "Шаяхметов А.С."
+    "subject": "Probability and Statistics",
+    "room": "302P (Korkem Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Shayakhmetov A.S."
   },
   {
     "id": "default-13",
@@ -137,10 +137,10 @@
     "start": "13:05",
     "end": "13:55",
     "code": "PS52-EN-P182",
-    "subject": "Вероятность и статистика",
-    "room": "302P (Корпус Коркем)",
-    "type": "Практические занятия",
-    "teacher": "Шаяхметов А.С."
+    "subject": "Probability and Statistics",
+    "room": "302P (Korkem Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Shayakhmetov A.S."
   },
   {
     "id": "default-14",
@@ -148,10 +148,10 @@
     "start": "13:05",
     "end": "13:55",
     "code": "CM52-EN-P87",
-    "subject": "Вычислительная математика",
-    "room": "C1.2.227P (Главный корпус)",
-    "type": "Практические занятия",
-    "teacher": "Қайырхан Н.А."
+    "subject": "Computational Mathematics",
+    "room": "C1.2.227P (Main Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Kaiyrkhan N."
   },
   {
     "id": "default-15",
@@ -159,10 +159,10 @@
     "start": "14:00",
     "end": "14:50",
     "code": "CM52-EN-P87",
-    "subject": "Вычислительная математика",
-    "room": "C1.2.227P (Главный корпус)",
-    "type": "Практические занятия",
-    "teacher": "Қайырхан Н.А."
+    "subject": "Computational Mathematics",
+    "room": "C1.2.227P (Main Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Kaiyrkhan N."
   },
   {
     "id": "default-16",
@@ -170,10 +170,10 @@
     "start": "16:00",
     "end": "16:50",
     "code": "WEBT(BACKE)52-EN-P84",
-    "subject": "WEB технологии 2 (Бакенд)",
-    "room": "C1.1.348K (Главный корпус)",
-    "type": "Практические занятия",
-    "teacher": "Амантаев Д.Б."
+    "subject": "WEB Technologies 2 (Back End)",
+    "room": "C1.1.348K (Main Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Amantayev D.B."
   },
   {
     "id": "default-17",
@@ -181,10 +181,10 @@
     "start": "12:00",
     "end": "12:50",
     "code": "CM52-EN-P87",
-    "subject": "Вычислительная математика",
-    "room": "C1.3.319 (Главный корпус)",
-    "type": "Практические занятия",
-    "teacher": "Қайырхан Н.А."
+    "subject": "Computational Mathematics",
+    "room": "C1.3.319 (Main Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Kaiyrkhan N."
   },
   {
     "id": "default-18",
@@ -192,10 +192,10 @@
     "start": "13:05",
     "end": "13:55",
     "code": "OS52-EN-P484",
-    "subject": "Операционные системы",
-    "room": "C1.1.360K (Главный корпус)",
-    "type": "Практические занятия",
-    "teacher": "Есентай Н.Т."
+    "subject": "Operating Systems",
+    "room": "C1.1.360K (Main Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Yessentay N."
   },
   {
     "id": "default-19",
@@ -203,10 +203,10 @@
     "start": "14:00",
     "end": "14:50",
     "code": "OS52-EN-P484",
-    "subject": "Операционные системы",
-    "room": "C1.1.360K (Главный корпус)",
-    "type": "Практические занятия",
-    "teacher": "Есентай Н.Т."
+    "subject": "Operating Systems",
+    "room": "C1.1.360K (Main Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Yessentay N."
   },
   {
     "id": "default-20",
@@ -214,10 +214,10 @@
     "start": "16:00",
     "end": "16:50",
     "code": "K(RUSSIAN)L51-RU-P552",
-    "subject": "Казахский (русский) язык 2 (C1)",
-    "room": "C1.2.232P (Главный корпус)",
-    "type": "Практические занятия",
-    "teacher": "Майбалаева А.А."
+    "subject": "Kazakh (Russian) Language 2 (C1)",
+    "room": "C1.2.232P (Main Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Maibalayeva A."
   },
   {
     "id": "default-21",
@@ -225,10 +225,10 @@
     "start": "17:00",
     "end": "17:50",
     "code": "K(RUSSIAN)L51-RU-P552",
-    "subject": "Казахский (русский) язык 2 (C1)",
-    "room": "C1.2.232P (Главный корпус)",
-    "type": "Практические занятия",
-    "teacher": "Майбалаева А.А."
+    "subject": "Kazakh (Russian) Language 2 (C1)",
+    "room": "C1.2.232P (Main Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Maibalayeva A."
   },
   {
     "id": "default-22",
@@ -236,10 +236,10 @@
     "start": "15:00",
     "end": "15:50",
     "code": "OS52-EN-P484",
-    "subject": "Операционные системы",
-    "room": "C1.1.360K (Главный корпус)",
-    "type": "Практические занятия",
-    "teacher": "Есентай Н.Т."
+    "subject": "Operating Systems",
+    "room": "C1.1.360K (Main Campus)",
+    "type": "Practice Lessons",
+    "teacher": "Yessentay N."
   },
   {
     "id": "default-23",
@@ -247,9 +247,9 @@
     "start": "16:00",
     "end": "16:50",
     "code": "PS52-EN-L97",
-    "subject": "Вероятность и статистика",
-    "room": "C1.3.365L (Главный корпус)",
-    "type": "Лекции",
-    "teacher": "Шаяхметов А.С."
+    "subject": "Probability and Statistics",
+    "room": "C1.3.365L (Main Campus)",
+    "type": "Lectures",
+    "teacher": "Shayakhmetov A.S."
   }
 ]

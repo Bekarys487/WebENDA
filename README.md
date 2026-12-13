@@ -6,8 +6,8 @@
 
 ## Команда
 
-- Abduraimov Bekarys, группа: IT-2507
-- Oralkhan Adilzhan, группа: IT-2507
+- Abduraimov Bekarys, group: IT-2507
+- Oralkhan Adilzhan, group: IT-2507
 
 Состав команды на страницах сайта берётся из `data/team.json`. Группы и GitHub указываются там же. Почту можно добавить полем `email`, тогда она появится на `/contact`.
 

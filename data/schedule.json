@@ -1,9 +1,9 @@
 [
   {
     "id": "mxlsn4y9jdflia",
-    "type": "Экзамен",
-    "subject": "Операционные системы",
-    "room": "C1.1.360K (Главный корпус)",
+    "type": "Exam",
+    "subject": "Operating Systems",
+    "room": "C1.1.360K (Main Campus)",
     "date": "2026-12-13",
     "time": "23:22"
   }
